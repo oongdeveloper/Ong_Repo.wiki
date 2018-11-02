@@ -23,11 +23,7 @@ Function makeQuery(cell As Range)
     colorValue = Cells(leftValue, rightValue).Interior.ColorIndex
     
     resultValue = selectQ
-    
-'    Queryelement = Cells(leftValue, rightValue).Value
-    
-'    resultValue = resultValue + contentQ + Queryelement + ORQ + titleQ + Queryelement
-    
+
     Do While Not Queryelement = Empty
         If colorValue = 24 Then
             rightValue = rightValue + 1
@@ -72,12 +68,8 @@ Function makeQuery(cell As Range)
         
         Queryelement = Cells(leftValue, rightValue).Value
         colorValue = Cells(leftValue, rightValue).Interior.ColorIndex
-       
-'        If rightValue > 7 Then Exit Do
         
     Loop
-'    If Flag = 3 Then
-'        resultValue = resultValue + FinalNOTQ + finalQ
     If Flag = 1 Or Flag = 2 Then
         resultValue = resultValue + backQ + finalQ
     ElseIf Flag = 3 Then
