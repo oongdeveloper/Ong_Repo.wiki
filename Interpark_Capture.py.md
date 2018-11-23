@@ -93,3 +93,27 @@ if __name__ == '__main__':
 	time.sleep(1)
 	driver.close()
 
+
+------------------------------------------------------------------------------------------------------------------
+Driver 사용 Crawl 기초
+
+driver.get("https://secure-kr.uniqlo.com/member/showLogin.lecs?tracking=header_login&lpsYn=Y&returnUrl=https%3A%2F%2Fstore-kr.uniqlo.com%2Fdisplay%2FdisplayShop.lecs%3FstoreNo%3D83%26siteNo%3D50706%26displayNo%3DNQ1A13A07%26displayMallNo%3DNQ1%26FROM%3Dwww%26stonType%3DP%26FROM%3Dwww")
+time.sleep(3)
+
+driver.find_element_by_name('loginId').send_keys('dhdwotjd@gmail.com')
+driver.find_element_by_name('password').send_keys('mooni%4818')
+
+loginButton = driver.find_element_by_xpath('//div[@class="btn_area"]/a')
+
+driver.execute_script("arguments[0].click();", loginButton)
+
+#driver.find_element_by_xpath('//div[@class="btn_area"]/a').click()
+time.sleep(5)
+
+driver.get('https://secure-kr.uniqlo.com/mypage/mypage.lecs?tracking=header_mypage')
+time.sleep(10)
+#pickle.dump(driver.get_cookies() , open("cookies.pkl","wb"))
+	
+#print(driver.find_element_by_id("content").text) # bs4 기능 일부 지원
+driver.close()
+pdriver.close()
